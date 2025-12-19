@@ -32,8 +32,9 @@ class AdminPostsController extends Controller
     return view('admin.posts.edit', $data);
     }
 
-    public function update(Request $request, Post $post)
+    public function update(PostRequest $request, $id)
 {
+    $post = Post::find($id);
     $post->update($request->all());
 
     return redirect()->route('admin.posts.index');

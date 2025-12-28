@@ -31,7 +31,8 @@
                 <td> {{ $post->title }}</td>
                 <td style="text-align: right">{{ $post->is_feature ? 'v' : 'x' }}</td>
                 <td>
-                <a href="{{ route('admin.posts.edit', $post->id) }}">編輯</a>
+                <a href="{{ route('admin.posts.edit', $post->id) }}" class="btn btn-primary btn-sm">編輯</a>
+
 
                 <form action="{{ route('admin.posts.destroy', $post->id) }}" method="POST" style="display: inline-block">
                         @method('DELETE')
